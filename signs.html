@@ -210,6 +210,14 @@
       font-size: 12px;
     }
     .legend strong { color: var(--gold); }
+    .learning-guide { margin-top: 58px; }
+    .learning-guide h2 { margin: 0 0 10px; color: var(--gold-light); font-size: 42px; }
+    .learning-guide > p { max-width: 800px; color: var(--muted); }
+    .learning-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; margin-top: 20px; }
+    .learning-card { padding: 21px; border: 1px solid var(--line); border-radius: 12px; background: rgba(50,25,87,.6); }
+    .learning-card h3 { margin: 0 0 8px; color: var(--gold-light); font-size: 25px; }
+    .learning-card p { margin: 0; color: var(--muted); font-size: 12px; }
+    .learning-link { display: inline-block; margin-top: 18px; font-size: 12px; }
     footer {
       width: min(1180px, calc(100% - 40px));
       margin: auto;
@@ -218,12 +226,14 @@
       font-size: 12px;
     }
     @media (max-width: 760px) {
-      .nav-inner { width: calc(100% - 28px); }
+      .nav-inner { width: calc(100% - 28px); flex-wrap: wrap; padding: 8px 0; }
+      .nav-right { width: 100%; justify-content: space-between; }
       .links { gap: 10px; font-size: 11px; }
-      .links a:not(.nav-cta) { display: none; }
+      .links a:not(.nav-cta):not(.nav-witchcraft) { display: none; }
       main, footer { width: calc(100% - 28px); }
       .flow-row { grid-template-columns: 1fr; }
       .signs { grid-template-columns: 1fr; }
+      .learning-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -240,6 +250,7 @@
           <a href="/research.html">Research</a>
           <a href="/signs.html" class="active" style="color: var(--gold-light);">Horoscope</a>
           <a href="/horoscope.html">It's a Sign</a>
+          <a href="/witchcraft.html" class="nav-witchcraft">Witchcraft</a>
           <a class="nav-cta" href="/match.html">It's a Match</a>
         </div>
         <div id="authContainer"></div>
@@ -250,10 +261,43 @@
   <main>
     <div class="eyebrow">The Sign Atlas & Astrological Chart</div>
     <h1>Every sign has a place in the sky.</h1>
-    <p class="lead">Explore the four elemental factions with tropical Western dates, sidereal Jyotisha Rashi ranges, ruling Grahas, lucky markers, and Nakshatras from the live AstroGPT dataset.</p>
+    <p class="lead">Explore the twelve Rashi profiles grouped by element, with tropical and sidereal date references, rulers, modalities, and linked Nakshatras. This is a learning atlas—not a map of physical constellations or a calculated birth chart.</p>
     <p class="sign-status" id="signStatus">Loading sign atlas…</p>
 
     <section class="flowchart" id="signFlowchart" aria-label="Zodiac sign flowchart"></section>
+
+    <section class="learning-guide" aria-labelledby="chartGuideTitle">
+      <div class="eyebrow">Reading the chart</div>
+      <h2 id="chartGuideTitle">What each field means</h2>
+      <p>The sign atlas organizes twelve equal zodiac divisions into four traditional element groups. The cards summarize cultural correspondences; they do not show where planets were in the sky at a particular birth time.</p>
+      <div class="learning-grid">
+        <article class="learning-card">
+          <h3>Rows · Elements</h3>
+          <p>Fire, Earth, Air and Water are traditional groupings used in interpretive systems. Each row collects three signs; the grouping is a teaching aid, not a measured physical property.</p>
+        </article>
+        <article class="learning-card">
+          <h3>Sign · Rashi</h3>
+          <p>A Rashi is one of twelve 30° zodiac divisions. English and Sanskrit names correspond across systems, while tropical and sidereal zodiacs use different reference points.</p>
+        </article>
+        <article class="learning-card">
+          <h3>Modality · Ruler</h3>
+          <p>Modality groups signs by traditional mode (Cardinal, Fixed or Mutable). A ruler is the planet associated with a sign in a tradition; it is not the planet's actual placement in a natal chart.</p>
+        </article>
+        <article class="learning-card">
+          <h3>Date ranges</h3>
+          <p>Tropical dates are a simplified Western Sun-sign convention. Sidereal date ranges vary with the ayanamsha and calculation method; the values shown here are approximate reference ranges.</p>
+        </article>
+        <article class="learning-card">
+          <h3>Nakshatra badges</h3>
+          <p>Nakshatras are 27 divisions along the sidereal zodiac. Some cross a Rashi boundary, so a badge can appear on more than one sign card.</p>
+        </article>
+        <article class="learning-card">
+          <h3>Constellation ≠ sign</h3>
+          <p>Modern constellations are uneven sky regions. Zodiac signs are equal 30° sectors; the two systems should not be read as interchangeable star maps.</p>
+        </article>
+      </div>
+      <a class="learning-link" href="/research.html#reference-catalogs">Open the full Rashi, Nakshatra and constellation catalogs →</a>
+    </section>
 
     <div class="legend">
       <span><strong>Tropical dates:</strong> Western sun-sign calendar</span>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Explore Tarot, sigils, charms, potions and spells as cultural and creative practices." />
+  <title>Witchcraft | AstroGPT</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/animations.css" />
+  <style>
+    :root {
+      --navy: #170d2b;
+      --navy-dark: #0f071d;
+      --panel: rgba(50, 25, 87, .68);
+      --gold: #d6ad5c;
+      --gold-light: #f1d38b;
+      --light: #fff8e7;
+      --muted: #c9b9d8;
+      --line: rgba(214, 173, 92, .3);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--light);
+      background: radial-gradient(circle at 82% 7%, #4f2672 0%, var(--navy) 44%, var(--navy-dark) 100%);
+      font: 14px/1.7 Inter, sans-serif;
+    }
+    a { color: var(--gold-light); text-decoration: none; }
+    button, input { font: inherit; }
+    nav { position: sticky; top: 0; z-index: 20; background: rgba(37,16,68,.97); border-bottom: 1px solid var(--line); backdrop-filter: blur(18px); }
+    .nav-inner { width: min(1180px, calc(100% - 40px)); min-height: 74px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--light); font: 600 27px "Cormorant Garamond", serif; letter-spacing: .08em; white-space: nowrap; }
+    .brand-icon { width: 38px; height: 38px; border: 1px solid var(--gold); border-radius: 50%; }
+    .brand span { color: var(--gold); }
+    .nav-right, .nav-links { display: flex; align-items: center; }
+    .nav-right { gap: 18px; }
+    .nav-links { gap: 17px; font-size: 12px; }
+    .nav-links a { color: #d6def1; }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold-light); }
+    .nav-cta { padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; }
+    main { width: min(1100px, calc(100% - 40px)); margin: auto; padding: 58px 0 80px; }
+    .eyebrow { color: var(--gold); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; }
+    h1, h2, h3 { font-family: "Cormorant Garamond", serif; font-weight: 600; line-height: 1.08; }
+    h1 { margin: 13px 0 12px; font-size: clamp(48px, 8vw, 86px); }
+    h1 span { color: var(--gold-light); }
+    .lead { max-width: 760px; margin: 0; color: var(--muted); font-size: 16px; }
+    .section-nav { display: flex; flex-wrap: wrap; gap: 9px; margin: 26px 0 36px; }
+    .section-nav a { padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--gold-light); font-size: 11px; }
+    .section-nav a:hover { background: rgba(214,173,92,.1); }
+    .practice { scroll-margin-top: 95px; margin-top: 17px; padding: 27px; border: 1px solid var(--line); border-radius: 15px; background: var(--panel); box-shadow: 0 12px 30px rgba(0,0,0,.18); }
+    .practice-heading { display: flex; align-items: flex-start; gap: 15px; margin-bottom: 12px; }
+    .practice-icon { display: grid; width: 43px; height: 43px; flex: 0 0 43px; place-items: center; border: 1px solid var(--gold); border-radius: 50%; color: var(--gold-light); font-size: 22px; }
+    .practice h2 { margin: 0; color: var(--gold-light); font-size: 36px; }
+    .practice h3 { margin: 0 0 8px; color: var(--gold-light); font-size: 23px; }
+    .practice p { margin: 0; color: var(--muted); font-size: 13px; }
+    .practice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; margin-top: 17px; }
+    .practice-card { padding: 17px; border: 1px solid rgba(214,173,92,.2); border-radius: 10px; background: rgba(15,7,29,.46); }
+    .practice-card p { font-size: 12px; }
+    .action-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 17px; }
+    .action-button { padding: 10px 15px; border: 1px solid var(--gold); border-radius: 8px; color: #20132d; background: linear-gradient(135deg,var(--gold-light),var(--gold)); cursor: pointer; font-weight: 700; }
+    .action-button:hover { filter: brightness(1.05); }
+    .action-button:focus-visible, .text-input:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+    .tarot-result { min-height: 100px; margin-top: 14px; padding: 18px; border: 1px solid rgba(214,173,92,.24); border-radius: 10px; background: rgba(15,7,29,.5); }
+    .tarot-result strong { display: block; color: var(--gold-light); font: 600 25px "Cormorant Garamond", serif; }
+    .tarot-result p { margin-top: 4px; }
+    .text-input { width: 100%; min-height: 86px; padding: 12px; border: 1px solid rgba(214,173,92,.32); border-radius: 8px; color: var(--light); background: rgba(15,7,29,.65); resize: vertical; }
+    .sigil-result { display: inline-block; min-width: 170px; min-height: 55px; margin-top: 12px; padding: 11px 16px; border: 1px dashed var(--gold); border-radius: 8px; color: var(--gold-light); font: 600 25px "Cormorant Garamond", serif; letter-spacing: .18em; text-align: center; }
+    .safety-note { margin-top: 18px; padding: 15px 17px; border: 1px solid rgba(241,211,139,.42); border-radius: 10px; color: var(--muted); background: rgba(214,173,92,.07); font-size: 12px; }
+    .safety-note strong { color: var(--gold-light); }
+    footer { width: min(1100px, calc(100% - 40px)); margin: auto; padding: 0 0 36px; color: var(--muted); font-size: 11px; }
+    @media (max-width: 850px) { .nav-links { gap: 10px; font-size: 11px; } .nav-right { gap: 10px; } }
+    @media (max-width: 680px) {
+      .nav-inner { width: calc(100% - 28px); min-height: 64px; flex-wrap: wrap; padding: 8px 0; }
+      .brand { font-size: 23px; }
+      .brand-icon { width: 33px; height: 33px; }
+      .nav-links a:not(.nav-cta):not(.nav-witchcraft) { display: none; }
+      .nav-right { width: 100%; justify-content: space-between; }
+      .nav-links { gap: 9px; }
+      main, footer { width: calc(100% - 28px); }
+      main { padding-top: 40px; }
+      .practice { padding: 19px; }
+      .practice-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a class="brand" href="/"><img class="brand-icon" src="/favicon.svg?v=2" alt="AstroGPT logo" />Astro<span>GPT</span></a>
+      <div class="nav-right">
+        <div class="nav-links">
+          <a href="/#about">About</a>
+          <a href="/research.html">Research</a>
+          <a href="/signs.html">Horoscope</a>
+          <a href="/horoscope.html">It's a Sign</a>
+          <a href="/witchcraft.html" class="active nav-witchcraft">Witchcraft</a>
+          <a class="nav-cta" href="/match.html">It's a Match</a>
+        </div>
+        <div id="authContainer"></div>
+      </div>
+    </div>
+  </nav>
+  <main>
+    <div class="eyebrow">Folklore · symbolism · creative practice</div>
+    <h1>Witchcraft &amp; <span>symbolic arts.</span></h1>
+    <p class="lead">Explore Tarot, sigils, charms, potions and spells as cultural, historical and creative practices. Traditions differ widely; the activities here are for reflection and art, not guaranteed supernatural outcomes.</p>
+    <nav class="section-nav" aria-label="Witchcraft topics">
+      <a href="#tarot">Tarot</a><a href="#sigils">Sigils</a><a href="#charms">Charms</a><a href="#potions">Potions</a><a href="#spells">Spells</a>
+    </nav>
+
+    <section class="practice" id="tarot">
+      <div class="practice-heading"><span class="practice-icon" aria-hidden="true">✧</span><div><h2>Tarot</h2><p>Tarot is a card tradition with many decks and reading approaches. Use a card as a prompt for journaling, not as a certain forecast.</p></div></div>
+      <div class="practice-grid">
+        <article class="practice-card"><h3>Major Arcana</h3><p>A 22-card sequence often read as archetypes or themes. Card meanings vary by deck, reader and context.</p></article>
+        <article class="practice-card"><h3>Reflective draw</h3><p>Draw one card for a question such as “What perspective could I consider?” The result below offers a general reflection prompt.</p></article>
+      </div>
+      <div class="action-row"><button type="button" class="action-button" id="drawTarot">Draw a reflection card</button></div>
+      <div class="tarot-result" id="tarotResult" aria-live="polite"><p>Choose “Draw a reflection card” to begin.</p></div>
+    </section>
+
+    <section class="practice" id="sigils">
+      <div class="practice-heading"><span class="practice-icon" aria-hidden="true">⌘</span><div><h2>Sigils</h2><p>A sigil is a designed mark used in different magical and artistic traditions to represent an intention or idea.</p></div></div>
+      <label for="sigilIntention" class="eyebrow" style="display:block; margin:16px 0 8px;">A short creative intention</label>
+      <textarea class="text-input" id="sigilIntention" maxlength="100" placeholder="For example: I make time for learning"></textarea>
+      <div class="action-row"><button type="button" class="action-button" id="createSigil">Create a letterform prompt</button><span class="field-hint">This produces a design prompt from your words, not a magical effect.</span></div>
+      <div class="sigil-result" id="sigilResult" aria-live="polite">✧ ✦ ✧</div>
+    </section>
+
+    <section class="practice" id="charms">
+      <div class="practice-heading"><span class="practice-icon" aria-hidden="true">◇</span><div><h2>Charms</h2><p>Charms can be objects, words or gestures used as reminders, tokens of identity, or symbols of care in many cultures.</p></div></div>
+      <div class="practice-grid">
+        <article class="practice-card"><h3>Everyday token</h3><p>A keepsake can remind you of a value, goal or supportive person. Its meaning comes from your personal or cultural context.</p></article>
+        <article class="practice-card"><h3>Words &amp; motifs</h3><p>Short phrases, colors and motifs can make a meaningful bookmark, journal mark or piece of art. Avoid treating a charm as protection from real danger.</p></article>
+      </div>
+    </section>
+
+    <section class="practice" id="potions">
+      <div class="practice-heading"><span class="practice-icon" aria-hidden="true">⚗</span><div><h2>Potions</h2><p>Stories and historical practices use “potion” for many different preparations. Here, it means color and symbolism—not a substance to consume or apply.</p></div></div>
+      <div class="practice-grid">
+        <article class="practice-card"><h3>Color study</h3><p>Choose a color associated with a theme in your own tradition, then make a digital palette or sketch a symbolic bottle in a notebook.</p></article>
+        <article class="practice-card"><h3>Keep it symbolic</h3><p>No recipe is needed: use illustration, collage or a sealed display made with ordinary craft materials. Research ingredients before handling them.</p></article>
+      </div>
+      <div class="safety-note"><strong>Safety:</strong> Do not drink, inhale, burn or apply ritual mixtures to your body. Never replace food, medicine, first aid or professional guidance with a potion.</div>
+    </section>
+
+    <section class="practice" id="spells">
+      <div class="practice-heading"><span class="practice-icon" aria-hidden="true">✦</span><div><h2>Spells</h2><p>Spellwork means different things across traditions. This page presents a secular, non-coercive intention-setting exercise rather than a promise of supernatural results.</p></div></div>
+      <div class="practice-grid">
+        <article class="practice-card"><h3>A reflective practice</h3><p>Write one intention that is within your control, name one small action you can take, and note what support or information you need.</p></article>
+        <article class="practice-card"><h3>Respect &amp; consent</h3><p>Keep intentions focused on your own choices. Avoid practices meant to control, frighten, injure or interfere with another person.</p></article>
+      </div>
+    </section>
+    <div class="safety-note"><strong>Context matters:</strong> Witchcraft is not one single religion or universal practice. Learn from reliable, culturally respectful sources and keep safety, consent and personal wellbeing first.</div>
+  </main>
+  <footer>AstroGPT shares this material for cultural and creative exploration. It is not medical, legal, financial or emergency advice.</footer>
+
+  <script type="module">
+    import { setupAuthUI } from "/firebase-app.js";
+    setupAuthUI(document.getElementById("authContainer"));
+
+    const cards = [
+      ["The Fool", "A beginning, openness, or a step into the unknown.", "What would a curious first step look like?"],
+      ["The Magician", "Attention, skill, and making use of what is available.", "Which resource or skill can you bring to this?"],
+      ["The High Priestess", "Quiet observation, privacy, and listening inward.", "What do you notice when you pause?"],
+      ["The Empress", "Care, creativity, and conditions that help things grow.", "What deserves patient care right now?"],
+      ["The Emperor", "Structure, boundaries, and responsibility.", "Where would a clear boundary help?"],
+      ["The Hierophant", "Shared learning, customs, and inherited frameworks.", "Which teaching do you want to examine more closely?"],
+      ["The Lovers", "Values, connection, and choices made with care.", "Which choice best reflects your values?"],
+      ["The Chariot", "Direction, commitment, and steady effort.", "What would help you stay focused?"],
+      ["Strength", "Patience, courage, and gentle self-command.", "How could you respond with steadiness?"],
+      ["The Hermit", "Study, solitude, and considered perspective.", "What question would benefit from quiet reflection?"],
+      ["Wheel of Fortune", "Cycles, change, and factors beyond individual control.", "What can you influence, and what must you adapt to?"],
+      ["Justice", "Fairness, accountability, and examining evidence.", "What would a balanced assessment include?"],
+      ["The Hanged One", "A pause or a different point of view.", "What changes if you look at this another way?"],
+      ["Death", "An ending, transition, or making space for change.", "What are you ready to release or complete?"],
+      ["Temperance", "Pacing, integration, and finding a workable balance.", "Which parts could be brought into better balance?"],
+      ["The Devil", "Habits, attachments, or pressures worth examining.", "What pattern would you like to understand better?"],
+      ["The Tower", "Disruption and reassessing an unstable assumption.", "What remains dependable if plans change?"],
+      ["The Star", "Hope, renewal, and small sources of encouragement.", "What helps restore your sense of possibility?"],
+      ["The Moon", "Uncertainty, imagination, and checking assumptions.", "What information would make this clearer?"],
+      ["The Sun", "Clarity, vitality, and acknowledging what is working.", "What progress can you recognize today?"],
+      ["Judgement", "Review, learning, and responding to a turning point.", "What have you learned from an earlier choice?"],
+      ["The World", "Completion, perspective, and a cycle coming together.", "What would it mean to mark this chapter as complete?"]
+    ];
+
+    document.getElementById("drawTarot").addEventListener("click", () => {
+      const [name, meaning, prompt] = cards[Math.floor(Math.random() * cards.length)];
+      const result = document.getElementById("tarotResult");
+      result.replaceChildren();
+      const title = document.createElement("strong");
+      title.textContent = name;
+      const description = document.createElement("p");
+      description.textContent = meaning;
+      const reflection = document.createElement("p");
+      reflection.textContent = `Reflection: ${prompt}`;
+      result.append(title, description, reflection);
+    });
+
+    document.getElementById("createSigil").addEventListener("click", () => {
+      const intention = document.getElementById("sigilIntention").value.trim();
+      const output = document.getElementById("sigilResult");
+      if (!intention) {
+        output.textContent = "Enter an intention first.";
+        return;
+      }
+      const letters = Array.from(intention.toUpperCase().replace(/[^A-Z]/g, ""));
+      const uniqueConsonants = [...new Set(letters.filter((letter) => !/[AEIOU]/.test(letter)))];
+      output.textContent = uniqueConsonants.length ? uniqueConsonants.join(" · ") : "✧";
+    });
+  </script>
+</body>
+</html>
